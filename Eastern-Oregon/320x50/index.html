@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="320x50" content="width=320,height=50">
+<title>Eastern Oregon 320x50</title>
+<script>
+
+  var clickTag = "https://oregonstate.edu/eastern";
+</script>
+<style>
+  html, body { margin: 0; padding: 0; }
+  #ad {
+    position: relative; width: 320px; height: 50px;
+    overflow: hidden; background: #ece1d2; cursor: pointer;
+  }
+  #ad img { position: absolute; display: block; border: 0; }
+  .layer, .cut, .fill, #base, #blanks { position: absolute; left: 0; top: 0; width: 320px; height: 50px; }
+  .cut, #base { background: url(Assets/background.jpg) 0 0 / 320px 50px no-repeat; }
+
+  #tagline { left: 105px; top: 1px; width: 122px; height: 48px; }
+  #logo { left: 243px; top: 3px; width: 74.26px; height: 25.38px; }
+  #cta { left: 250px; top: 30px; width: 60px; height: 15px; }
+
+  #photo-layer { transform-origin: 48px 25px; animation: reveal 0.5s 0.125s step-end both; }
+  #panel-layer { transform-origin: 274px 25px; animation: slide 0.625s 0.5s step-end both; --t: 0deg; --x: 92px; }
+  #tagline-layer { transform-origin: 166px 25px; animation: slide 0.625s 1s step-end both, jitter .75s 1.625s step-end 4; --x: 215px; --j: 0.90deg; }
+  #logo-layer { transform-origin: 280px 16px; animation: rise 0.375s 1.5s step-end both; }
+  #cta-layer { transform-origin: 280px 38px; animation: pop .5s 2s step-end both, nudge .5s 3.875s step-end 2; }
+
+  @keyframes slide {
+    0%  { transform: translate(var(--x, 0), var(--y, 0)); }
+    20% { transform: translate(calc(var(--x, 0px) * .5), calc(var(--y, 0px) * .5)) rotate(var(--t, 2deg)); }
+    40% { transform: translate(calc(var(--x, 0px) * .2), calc(var(--y, 0px) * .24)) rotate(calc(var(--t, 2deg) * -.7)); }
+    60% { transform: translate(calc(var(--x, 0px) * .07), calc(var(--y, 0px) * .1)) rotate(calc(var(--t, 2deg) * .5)); }
+    80% { transform: translate(calc(var(--x, 0px) * .015), calc(var(--y, 0px) * .03)) rotate(calc(var(--t, 2deg) * -.3)); }
+  }
+  @keyframes reveal {
+    0%  { opacity: 0; transform: scale(1.1); }
+    1%  { opacity: 1; transform: scale(1.1) rotate(-2deg); }
+    25% { opacity: 1; transform: scale(1.06) rotate(1.4deg); }
+    50% { opacity: 1; transform: scale(1.03) rotate(-.7deg); }
+    75% { opacity: 1; transform: scale(1.012); }
+  }
+  @keyframes pop {
+    0%  { opacity: 0; }
+    1%  { opacity: 1; transform: translate(4px, -8px) scale(1.22) rotate(var(--r, -7deg)); }
+    25% { opacity: 1; transform: translate(-2px, -3px) scale(1.12) rotate(calc(var(--r, -7deg) * -.6)); }
+    50% { opacity: 1; transform: scale(1.04) rotate(calc(var(--r, -7deg) * .4)); }
+    75% { opacity: 1; transform: scale(.98) rotate(calc(var(--r, -7deg) * -.2)); }
+  }
+  @keyframes rise {
+    0%  { opacity: 0; }
+    1%  { opacity: 1; transform: translate(-3px, 5px) rotate(-1.6deg); }
+    33% { opacity: 1; transform: translate(2px, -2px) rotate(1deg); }
+    66% { opacity: 1; transform: translate(-1px, 1px) rotate(-.4deg); }
+  }
+  @keyframes jitter {
+    0%  { transform: none; }
+    33% { transform: rotate(var(--j)); }
+    66% { transform: rotate(calc(var(--j) * -.8)); }
+  }
+  @keyframes nudge {
+    0%  { transform: scale(1.08) rotate(-3deg); }
+    50% { transform: scale(1.04) rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .layer { animation: none !important; } }
+
+  #photo-cut { clip-path: path("M-2-2l0 53.5 99 0 0-4-2-5-2.5-2.5 0-11.5-4-5 .5-5-1.5-2 1.5-2 0-5.5-1-1-.5-10z"); }
+  #panel-cut { clip-path: path("M233.5-2l0 6 1 2.5-2 4 .5 12-4 6 1 7-1.5 3 0 10 1 3 92 0 0-53.5z"); }
+</style>
+</head>
+<body>
+<div id="ad" role="link" tabindex="0" onclick="window.open(window.clickTag)" onkeydown="if (event.key === 'Enter') window.open(window.clickTag)">
+  <div id="base"></div>
+  <svg id="blanks" viewBox="0 0 320 50" aria-hidden="true"><path fill="#ece1d2" d="M-2-2l0 53.5 98 0-2-8-2.5-2.5 0-11.5-4-5 .5-5-1.5-4 1.5-2 0-3.5-2-6 .5-6zM234.5-2l1 7-2 6.5 1 9.5-4.5 8.5 1 7-1.5 3 0 8 1 4 91 0 0-53.5z"/></svg>
+  <div class="layer" id="photo-layer">
+    <div class="cut" id="photo-cut"></div>
+  </div>
+  <div class="layer" id="panel-layer">
+    <div class="cut" id="panel-cut"></div>
+  </div>
+  <div class="layer" id="tagline-layer">
+    <img id="tagline" src="Assets/tagline.svg" alt="What matters to Eastern Oregon matters to us.">
+  </div>
+  <div class="layer" id="logo-layer">
+    <img id="logo" src="Assets/logo.svg" alt="Oregon State University">
+  </div>
+  <div class="layer" id="cta-layer">
+    <img id="cta" src="Assets/cta.svg" alt="Learn more">
+  </div>
+</div>
+<script>
+  (function () {
+    var ad = document.getElementById("ad");
+    var cycles = 1;
+
+    ad.addEventListener("animationend", function () {
+      var animations = ad.getAnimations({ subtree: true });
+      if (cycles >= 3 || animations.length === 0 || animations.some(function (animation) {
+        return animation.playState !== "finished";
+      })) {
+        return;
+      }
+
+      cycles++;
+      var layers = ad.querySelectorAll(".layer");
+      layers.forEach(function (layer) {
+        layer.style.animation = "none";
+      });
+      ad.offsetWidth;
+      layers.forEach(function (layer) {
+        layer.style.removeProperty("animation");
+      });
+    });
+  })();
+</script>
+</body>
+</html>
